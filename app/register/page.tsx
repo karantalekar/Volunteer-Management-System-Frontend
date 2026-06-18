@@ -27,7 +27,6 @@ interface RegisterForm {
   name: string;
   email: string;
   password: string;
-  role: "volunteer" | "admin";
 }
 
 export default function RegisterPage() {
@@ -42,7 +41,7 @@ export default function RegisterPage() {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<RegisterForm>({ defaultValues: { role: "volunteer" } });
+  } = useForm<RegisterForm>();
 
   useEffect(() => {
     if (isAuthenticated && user) {
@@ -57,7 +56,7 @@ export default function RegisterPage() {
   }, [dispatch]);
 
   const onSubmit = async (data: RegisterForm) => {
-    const result = await dispatch(registerUser(data));
+    const result = await dispatch(registerUser({ ...data, role: "volunteer" }));
     if (registerUser.fulfilled.match(result)) {
       toast.success("Account created! Welcome to NayePankh.");
     }
@@ -139,31 +138,6 @@ export default function RegisterPage() {
             onSubmit={handleSubmit(onSubmit)}
             className="flex flex-col gap-4"
           >
-            {/* Role selector */}
-            <div className="flex flex-col gap-1.5">
-              <Label>I want to join as</Label>
-              <div className="grid grid-cols-2 gap-3">
-                {(["volunteer", "admin"] as const).map((role) => (
-                  <label
-                    key={role}
-                    className="flex items-center gap-2 p-3 rounded-xl border border-border cursor-pointer hover:bg-muted has-[:checked]:border-primary has-[:checked]:bg-primary/5 transition-colors"
-                  >
-                    <input
-                      type="radio"
-                      value={role}
-                      className="sr-only"
-                      {...register("role")}
-                      defaultChecked={role === "volunteer"}
-                    />
-                    <div className="size-4 rounded-full border-2 border-border has-checked:border-primary" />
-                    <span className="text-sm font-medium capitalize">
-                      {role}
-                    </span>
-                  </label>
-                ))}
-              </div>
-            </div>
-
             <div className="flex flex-col gap-1.5">
               <Label htmlFor="name">Full Name</Label>
               <div className="relative">

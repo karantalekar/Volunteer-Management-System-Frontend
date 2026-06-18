@@ -182,14 +182,6 @@ export default function LoginPage() {
             </Button>
           </form>
 
-          <div className="mt-4 p-4 rounded-xl bg-muted/50 border border-border">
-            <p className="text-xs font-medium text-muted-foreground mb-2">Demo Credentials</p>
-            <div className="flex flex-col gap-1">
-              <p className="text-xs text-muted-foreground">Admin: <span className="font-mono text-foreground">admin@nayepankh.org / Admin@123</span></p>
-              <p className="text-xs text-muted-foreground">Volunteer: <span className="font-mono text-foreground">volunteer@nayepankh.org / Vol@123</span></p>
-            </div>
-          </div>
-
           <p className="text-center text-sm text-muted-foreground mt-6">
             Don&apos;t have an account?{' '}
             <Link href="/register" className="text-primary font-medium hover:underline">
