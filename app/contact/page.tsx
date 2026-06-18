@@ -8,11 +8,8 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
+import { API_BASE_URL } from "@/lib/api"
 import { toast } from "sonner"
-
-const API_BASE =
-  process.env.NEXT_PUBLIC_API_URL ||
-  "https://volunteer-information-management-system.onrender.com/api/v1"
 
 const contactInfo = [
   { icon: MapPin, label: "Address", value: "123, NGO Colony, Connaught Place, New Delhi, India - 110001" },
@@ -46,7 +43,7 @@ export default function ContactPage() {
     }
     setLoading(true)
     try {
-      const response = await fetch(`${API_BASE}/contact`, {
+      const response = await fetch(`${API_BASE_URL}/contact`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

@@ -10,11 +10,8 @@ import { Separator } from '@/components/ui/separator'
 import { Badge } from '@/components/ui/badge'
 import { Save, Loader2, Shield, Bell, Globe, Database, Key, Eye, EyeOff } from 'lucide-react'
 import { toast } from 'sonner'
+import { API_BASE_URL } from '@/lib/api'
 import { useAppSelector } from '@/lib/store/hooks'
-
-const API_BASE =
-  process.env.NEXT_PUBLIC_API_URL ||
-  'https://volunteer-information-management-system.onrender.com/api/v1'
 
 const defaultGeneralSettings = {
   organizationName: 'NayePankh Foundation',
@@ -41,7 +38,7 @@ export default function AdminSettingsPage() {
 
       try {
         setLoadingSettings(true)
-        const response = await fetch(`${API_BASE}/settings`, {
+        const response = await fetch(`${API_BASE_URL}/settings`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -83,7 +80,7 @@ export default function AdminSettingsPage() {
 
     try {
       setSaving(true)
-      const response = await fetch(`${API_BASE}/settings/general`, {
+      const response = await fetch(`${API_BASE_URL}/settings/general`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',

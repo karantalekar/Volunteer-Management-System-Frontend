@@ -1,10 +1,7 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
+import { API_BASE_URL } from "@/lib/api";
 import { RootState } from "../index";
-
-const API_BASE =
-  process.env.NEXT_PUBLIC_API_URL ||
-  "https://volunteer-information-management-system.onrender.com/api/v1";
 
 export interface Event {
   _id: string;
@@ -51,7 +48,7 @@ export const fetchEvents = createAsyncThunk(
     try {
       const state = getState() as RootState;
       const qs = new URLSearchParams(params).toString();
-      const { data } = await axios.get(`${API_BASE}/events?${qs}`, {
+      const { data } = await axios.get(`${API_BASE_URL}/events?${qs}`, {
         headers: getHeaders(state),
       });
       return data;
@@ -69,7 +66,7 @@ export const fetchEventById = createAsyncThunk(
   async (id: string, { getState, rejectWithValue }) => {
     try {
       const state = getState() as RootState;
-      const { data } = await axios.get(`${API_BASE}/events/${id}`, {
+      const { data } = await axios.get(`${API_BASE_URL}/events/${id}`, {
         headers: getHeaders(state),
       });
       return data;
@@ -87,7 +84,7 @@ export const createEvent = createAsyncThunk(
   async (eventData: Partial<Event>, { getState, rejectWithValue }) => {
     try {
       const state = getState() as RootState;
-      const { data } = await axios.post(`${API_BASE}/events`, eventData, {
+      const { data } = await axios.post(`${API_BASE_URL}/events`, eventData, {
         headers: getHeaders(state),
       });
       return data;
@@ -109,7 +106,7 @@ export const updateEvent = createAsyncThunk(
   ) => {
     try {
       const state = getState() as RootState;
-      const { data } = await axios.put(`${API_BASE}/events/${id}`, eventData, {
+      const { data } = await axios.put(`${API_BASE_URL}/events/${id}`, eventData, {
         headers: getHeaders(state),
       });
       return data;
@@ -127,7 +124,7 @@ export const deleteEvent = createAsyncThunk(
   async (id: string, { getState, rejectWithValue }) => {
     try {
       const state = getState() as RootState;
-      await axios.delete(`${API_BASE}/events/${id}`, {
+      await axios.delete(`${API_BASE_URL}/events/${id}`, {
         headers: getHeaders(state),
       });
       return id;
@@ -146,7 +143,7 @@ export const enrollVolunteer = createAsyncThunk(
     try {
       const state = getState() as RootState;
       const { data } = await axios.post(
-        `${API_BASE}/events/${eventId}/enroll`,
+        `${API_BASE_URL}/events/${eventId}/enroll`,
         {},
         { headers: getHeaders(state) },
       );
@@ -165,7 +162,7 @@ export const unenrollVolunteer = createAsyncThunk(
   async (eventId: string, { getState, rejectWithValue }) => {
     try {
       const state = getState() as RootState;
-      await axios.delete(`${API_BASE}/events/${eventId}/unenroll`, {
+      await axios.delete(`${API_BASE_URL}/events/${eventId}/unenroll`, {
         headers: getHeaders(state),
       });
       return eventId;

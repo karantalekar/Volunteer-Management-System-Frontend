@@ -1,10 +1,7 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
+import { API_BASE_URL } from "@/lib/api";
 import { RootState } from "../index";
-
-const API_BASE =
-  process.env.NEXT_PUBLIC_API_URL ||
-  "https://volunteer-information-management-system.onrender.com/api/v1";
 
 export interface Donation {
   _id: string;
@@ -52,7 +49,7 @@ export const createDonationOrder = createAsyncThunk(
   ) => {
     try {
       const { data } = await axios.post(
-        `${API_BASE}/donations/create-order`,
+        `${API_BASE_URL}/donations/create-order`,
         orderData,
       );
       return data;
@@ -77,7 +74,7 @@ export const verifyPayment = createAsyncThunk(
   ) => {
     try {
       const { data } = await axios.post(
-        `${API_BASE}/donations/verify`,
+        `${API_BASE_URL}/donations/verify`,
         paymentData,
       );
       return data;
@@ -104,7 +101,7 @@ export const createDonation = createAsyncThunk(
     { rejectWithValue },
   ) => {
     try {
-      const { data } = await axios.post(`${API_BASE}/donations`, donationData);
+      const { data } = await axios.post(`${API_BASE_URL}/donations`, donationData);
       return data;
     } catch (err: unknown) {
       const error = err as { response?: { data?: { message?: string } } };
@@ -131,7 +128,7 @@ export const fetchDonations = createAsyncThunk(
           ),
         ) as Record<string, string>,
       ).toString();
-      const { data } = await axios.get(`${API_BASE}/donations?${queryString}`, {
+      const { data } = await axios.get(`${API_BASE_URL}/donations?${queryString}`, {
         headers: getHeaders(state),
       });
       return data;

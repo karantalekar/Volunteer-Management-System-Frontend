@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { DashboardShell } from '@/components/dashboard/dashboard-shell'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -31,7 +32,9 @@ import {
   YAxis,
 } from 'recharts'
 import { useAppDispatch, useAppSelector } from '@/lib/store/hooks'
+import { logout } from '@/lib/store/slices/authSlice'
 import { fetchStats, Stats } from '@/lib/store/slices/statsSlice'
+import { toast } from 'sonner'
 
 const CATEGORY_COLORS = [
   'oklch(0.56 0.18 145)',
@@ -63,11 +66,28 @@ const getVolunteerDate = (volunteer: RecentVolunteer) => {
 
 export default function AdminDashboard() {
   const dispatch = useAppDispatch()
+  const router = useRouter()
+  const { hydrated, isAuthenticated } = useAppSelector((state) => state.auth)
   const { stats, loading: statsLoading, error: statsError } = useAppSelector((state) => state.stats)
 
   useEffect(() => {
+    if (!hydrated) return
+
+    if (!isAuthenticated) {
+      router.replace('/login')
+      return
+    }
+
     dispatch(fetchStats())
-  }, [dispatch])
+  }, [dispatch, hydrated, isAuthenticated, router])
+
+  useEffect(() => {
+    if (!statsError?.toLowerCase().includes('token')) return
+
+    dispatch(logout())
+    toast.error('Your session expired. Please sign in again.')
+    router.replace('/login')
+  }, [dispatch, router, statsError])
 
   const totalVolunteers = stats?.volunteers?.total || 0
   const activeVolunteers = stats?.volunteers?.active || 0

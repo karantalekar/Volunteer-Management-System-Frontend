@@ -1,9 +1,6 @@
 import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit'
+import { API_BASE_URL } from '@/lib/api'
 import { RootState } from '../index'
-
-const API_BASE =
-  process.env.NEXT_PUBLIC_API_URL ||
-  'https://volunteer-information-management-system.onrender.com/api/v1'
 
 const getHeaders = (state: RootState) => ({
   'Content-Type': 'application/json',
@@ -58,7 +55,7 @@ export const generateEventDescription = createAsyncThunk(
   ) => {
     try {
       const state = getState() as RootState
-      const response = await fetch(`${API_BASE}/ai/generate-description`, {
+      const response = await fetch(`${API_BASE_URL}/ai/generate-description`, {
         method: 'POST',
         headers: getHeaders(state),
         body: JSON.stringify(eventData),
@@ -81,7 +78,7 @@ export const matchVolunteersToEvent = createAsyncThunk(
   ) => {
     try {
       const state = getState() as RootState
-      const response = await fetch(`${API_BASE}/ai/match-volunteers`, {
+      const response = await fetch(`${API_BASE_URL}/ai/match-volunteers`, {
         method: 'POST',
         headers: getHeaders(state),
         body: JSON.stringify(eventData),
@@ -101,7 +98,7 @@ export const askAssistant = createAsyncThunk(
   async (message: string, { getState, rejectWithValue }) => {
     try {
       const state = getState() as RootState
-      const response = await fetch(`${API_BASE}/ai/chat`, {
+      const response = await fetch(`${API_BASE_URL}/ai/chat`, {
         method: 'POST',
         headers: getHeaders(state),
         body: JSON.stringify({ message, user: state.auth.user }),

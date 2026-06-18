@@ -1,10 +1,7 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
+import { API_BASE_URL } from "@/lib/api";
 import { RootState } from "../index";
-
-const API_BASE =
-  process.env.NEXT_PUBLIC_API_URL ||
-  "https://volunteer-information-management-system.onrender.com/api/v1";
 
 export interface Stats {
   totalVolunteers?: number;
@@ -76,7 +73,7 @@ export const fetchStats = createAsyncThunk(
   async (_, { getState, rejectWithValue }) => {
     try {
       const state = getState() as RootState;
-      const { data } = await axios.get(`${API_BASE}/stats`, {
+      const { data } = await axios.get(`${API_BASE_URL}/stats`, {
         headers: { Authorization: `Bearer ${state.auth.token}` },
       });
       return data;

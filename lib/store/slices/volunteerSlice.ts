@@ -1,10 +1,7 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
+import { API_BASE_URL } from "@/lib/api";
 import { RootState } from "../index";
-
-const API_BASE =
-  process.env.NEXT_PUBLIC_API_URL ||
-  "https://volunteer-information-management-system.onrender.com/api/v1";
 
 export interface Volunteer {
   _id: string;
@@ -78,7 +75,7 @@ export const fetchVolunteers = createAsyncThunk(
         ) as Record<string, string>,
       ).toString();
       const { data } = await axios.get(
-        `${API_BASE}/volunteers?${queryString}`,
+        `${API_BASE_URL}/volunteers?${queryString}`,
         {
           headers: getHeaders(state),
         },
@@ -98,7 +95,7 @@ export const fetchVolunteerById = createAsyncThunk(
   async (id: string, { getState, rejectWithValue }) => {
     try {
       const state = getState() as RootState;
-      const { data } = await axios.get(`${API_BASE}/volunteers/${id}`, {
+      const { data } = await axios.get(`${API_BASE_URL}/volunteers/${id}`, {
         headers: getHeaders(state),
       });
       return data;
@@ -117,7 +114,7 @@ export const createVolunteer = createAsyncThunk(
     try {
       const state = getState() as RootState;
       const { data } = await axios.post(
-        `${API_BASE}/volunteers`,
+        `${API_BASE_URL}/volunteers`,
         volunteerData,
         {
           headers: getHeaders(state),
@@ -142,7 +139,7 @@ export const updateVolunteer = createAsyncThunk(
     try {
       const state = getState() as RootState;
       const { data } = await axios.put(
-        `${API_BASE}/volunteers/${id}`,
+        `${API_BASE_URL}/volunteers/${id}`,
         volunteerData,
         {
           headers: getHeaders(state),
@@ -163,7 +160,7 @@ export const deleteVolunteer = createAsyncThunk(
   async (id: string, { getState, rejectWithValue }) => {
     try {
       const state = getState() as RootState;
-      await axios.delete(`${API_BASE}/volunteers/${id}`, {
+      await axios.delete(`${API_BASE_URL}/volunteers/${id}`, {
         headers: getHeaders(state),
       });
       return id;
@@ -185,7 +182,7 @@ export const updateVolunteerHours = createAsyncThunk(
     try {
       const state = getState() as RootState;
       const { data } = await axios.patch(
-        `${API_BASE}/volunteers/${id}/hours`,
+        `${API_BASE_URL}/volunteers/${id}/hours`,
         { hours },
         { headers: getHeaders(state) },
       );

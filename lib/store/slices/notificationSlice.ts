@@ -1,9 +1,6 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import { API_BASE_URL } from "@/lib/api";
 import { RootState } from "../index";
-
-const API_BASE =
-  process.env.NEXT_PUBLIC_API_URL ||
-  "https://volunteer-information-management-system.onrender.com/api/v1";
 
 export interface NotificationEvent {
   _id: string;
@@ -51,7 +48,7 @@ export const fetchNotifications = createAsyncThunk(
   async (_, { getState, rejectWithValue }) => {
     try {
       const state = getState() as RootState;
-      const response = await fetch(`${API_BASE}/notifications`, {
+      const response = await fetch(`${API_BASE_URL}/notifications`, {
         headers: getHeaders(state),
       });
       const data = await response.json();
@@ -71,7 +68,7 @@ export const sendInvitation = createAsyncThunk(
   ) => {
     try {
       const state = getState() as RootState;
-      const response = await fetch(`${API_BASE}/notifications/invite`, {
+      const response = await fetch(`${API_BASE_URL}/notifications/invite`, {
         method: "POST",
         headers: getHeaders(state),
         body: JSON.stringify({ volunteerId, eventId }),
@@ -93,7 +90,7 @@ export const respondToInvitation = createAsyncThunk(
   ) => {
     try {
       const state = getState() as RootState;
-      const apiResponse = await fetch(`${API_BASE}/notifications/${id}/respond`, {
+      const apiResponse = await fetch(`${API_BASE_URL}/notifications/${id}/respond`, {
         method: "PATCH",
         headers: getHeaders(state),
         body: JSON.stringify({ response }),
@@ -112,7 +109,7 @@ export const markNotificationRead = createAsyncThunk(
   async (id: string, { getState, rejectWithValue }) => {
     try {
       const state = getState() as RootState;
-      const response = await fetch(`${API_BASE}/notifications/${id}/read`, {
+      const response = await fetch(`${API_BASE_URL}/notifications/${id}/read`, {
         method: "PATCH",
         headers: getHeaders(state),
       });
