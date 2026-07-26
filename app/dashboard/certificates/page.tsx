@@ -110,7 +110,7 @@ function CertificatePreview({ cert }: { cert: Certificate }) {
     <div className={`relative overflow-hidden border-2 rounded-2xl p-8 ${colors.bg} ${colors.border}`}>
       <div className="absolute inset-x-0 top-0 h-2 bg-gradient-to-r from-primary via-brand-orange to-brand-green" />
       <div className="flex items-start justify-between mb-6">
-        <img src={CERTIFICATE_LOGO_SRC} alt="NayePankh Foundation" className="h-20 w-20 rounded-2xl object-cover shadow-sm" />
+        <img src={CERTIFICATE_LOGO_SRC} alt="Helping Hands Foundation" className="h-20 w-20 rounded-2xl object-cover shadow-sm" />
         <Award className="size-10 text-brand-orange opacity-90" />
       </div>
 
@@ -204,7 +204,7 @@ export default function CertificatesPage() {
       doc.setTextColor(196, 148, 34)
       doc.setFont('helvetica', 'bold')
       doc.setFontSize(13)
-      doc.text('NAYEPANKH FOUNDATION', 421, 205, { align: 'center' })
+      doc.text('HELPING HANDS FOUNDATION', 421, 205, { align: 'center' })
 
       doc.setTextColor(7, 49, 95)
       doc.setFont('helvetica', 'bold')

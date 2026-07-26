@@ -56,10 +56,10 @@ export default function LoginPage() {
           <div className="absolute top-10 right-10 size-64 rounded-full bg-white/5" />
           <div className="absolute bottom-10 left-10 size-48 rounded-full bg-white/5" />
         </div>
-        <Link href="/" className="relative inline-flex w-fit items-center" aria-label="NayePankh Foundation home">
+        <Link href="/" className="relative inline-flex w-fit items-center" aria-label="Helping Hands Foundation home">
           <Image
             src="/App_Logo.png"
-            alt="NayePankh Foundation"
+            alt="Helping Hands Foundation"
             width={56}
             height={56}
             priority
@@ -91,7 +91,7 @@ export default function LoginPage() {
         </div>
 
         <p className="relative text-xs text-primary-foreground/50">
-          &copy; {new Date().getFullYear()} NayePankh Foundation. All rights reserved.
+          &copy; {new Date().getFullYear()} Helping Hands Foundation. All rights reserved.
         </p>
       </div>
 
@@ -99,10 +99,10 @@ export default function LoginPage() {
       <div className="flex-1 flex items-center justify-center p-6 lg:p-12 bg-background">
         <div className="w-full max-w-md">
           {/* Mobile logo */}
-          <Link href="/" className="mb-8 inline-flex lg:hidden" aria-label="NayePankh Foundation home">
+          <Link href="/" className="mb-8 inline-flex lg:hidden" aria-label="Helping Hands Foundation home">
             <Image
               src="/App_Logo.png"
-              alt="NayePankh Foundation"
+              alt="Helping Hands Foundation"
               width={48}
               height={48}
               priority

@@ -32,6 +32,7 @@ import {
   unenrollVolunteer,
 } from "@/lib/store/slices/eventSlice";
 import { fetchCurrentUser } from "@/lib/store/slices/authSlice";
+import { toast } from "sonner";
 
 const categoryColors: Record<string, string> = {
   Environment: "bg-brand-green/10 text-brand-green border-brand-green/20",
@@ -97,6 +98,14 @@ function EventCard({ event, userVolunteerId }: EventCardProps) {
       } else {
         await dispatch(enrollVolunteer(event._id)).unwrap();
         setEnrolled(true);
+        toast.success("Enrollment confirmed. Your event ticket is ready.", {
+          action: {
+            label: "View ticket",
+            onClick: () => {
+              window.location.href = "/dashboard/tickets";
+            },
+          },
+        });
       }
 
       await dispatch(fetchEvents({}));
@@ -210,6 +219,7 @@ export default function DashboardEventsPage() {
   const { events, loading, error } = useAppSelector((state) => state.events);
   const { user, isAuthenticated } = useAppSelector((state) => state.auth);
   const userVolunteerId = user?._id || (user as { id?: string } | null)?.id;
+  const userEmail = user?.email?.trim().toLowerCase();
   const canViewEvents = user?.role === "admin" || user?.status === "active";
 
   useEffect(() => {
@@ -229,10 +239,13 @@ export default function DashboardEventsPage() {
       ? event.enrolledVolunteers.some((entry) => {
           if (!entry) return false;
           if (typeof entry === "string") return entry === userVolunteerId;
+          const enrolledEmail =
+            (entry as { email?: string }).email?.trim().toLowerCase() || "";
           return (
             (entry as { _id?: { toString(): string } })?._id?.toString() ===
               userVolunteerId ||
-            (entry as { toString(): string }).toString() === userVolunteerId
+            (entry as { toString(): string }).toString() === userVolunteerId ||
+            Boolean(userEmail && enrolledEmail === userEmail)
           );
         })
       : false;

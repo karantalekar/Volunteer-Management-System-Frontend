@@ -645,7 +645,7 @@ export default function AIAssistantPage() {
             </div>
             <div>
               <p className="text-sm font-semibold text-foreground">
-                NayePankh Assistant
+                Helping Hands Assistant
               </p>
               <p className="text-xs text-brand-green flex items-center gap-1">
                 <span className="size-1.5 rounded-full bg-brand-green inline-block" />

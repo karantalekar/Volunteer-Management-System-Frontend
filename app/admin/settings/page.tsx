@@ -14,10 +14,10 @@ import { API_BASE_URL } from '@/lib/api'
 import { useAppSelector } from '@/lib/store/hooks'
 
 const defaultGeneralSettings = {
-  organizationName: 'NayePankh Foundation',
+  organizationName: 'Helping Hands Foundation',
   contactEmail: 'contact@nayepankh.org',
   about:
-    'NayePankh Foundation is a non-profit organization dedicated to empowering underprivileged communities through volunteer-driven programs in education, healthcare, and environment.',
+    'Helping Hands Foundation is a non-profit organization dedicated to empowering underprivileged communities through volunteer-driven programs in education, healthcare, and environment.',
   websiteUrl: 'https://nayepankh.org',
   phoneNumber: '+91 11 1234 5678',
 }

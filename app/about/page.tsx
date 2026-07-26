@@ -33,7 +33,7 @@ const team = [
 ]
 
 const milestones = [
-  { year: "2018", event: "NayePankh Foundation was established in New Delhi with a small team of 12 volunteers." },
+  { year: "2018", event: "Helping Hands Foundation was established in New Delhi with a small team of 12 volunteers." },
   { year: "2019", event: "Launched our first flagship program: the Education Drive reaching 500 underprivileged children." },
   { year: "2020", event: "Scaled to 1,000 volunteers and launched healthcare camps during COVID-19 relief operations." },
   { year: "2021", event: "Won the National NGO Excellence Award and expanded operations to 5 Indian cities." },
@@ -122,7 +122,7 @@ export default function AboutPage() {
               Est. 2018 - New Delhi, India
             </Badge>
             <h1 className="font-heading text-4xl md:text-5xl font-bold mb-6 text-balance">
-              About NayePankh Foundation
+              About Helping Hands Foundation
             </h1>
             <p className="text-lg text-primary-foreground/80 leading-relaxed max-w-2xl mx-auto">
               We are a grassroots NGO committed to empowering underprivileged communities through
@@ -315,7 +315,7 @@ export default function AboutPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
               <h2 className="font-heading text-3xl font-bold text-foreground mb-4">Our Team</h2>
-              <p className="text-muted-foreground">The passionate people driving NayePankh&apos;s mission forward.</p>
+              <p className="text-muted-foreground">The passionate people driving Helping Hands&apos; mission forward.</p>
             </div>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
               {team.map(({ name, role, city, initials }) => (
@@ -341,7 +341,7 @@ export default function AboutPage() {
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h2 className="font-heading text-3xl font-bold mb-4">Join Our Mission</h2>
             <p className="text-primary-foreground/80 mb-8 leading-relaxed">
-              Whether you want to volunteer, donate, or partner with us, there are many ways to make a difference with NayePankh Foundation.
+              Whether you want to volunteer, donate, or partner with us, there are many ways to make a difference with Helping Hands Foundation.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Button size="lg" variant="secondary" asChild>

@@ -148,7 +148,7 @@ export default function AdminDashboard() {
       <div className="mb-6 flex items-center justify-between">
         <div>
           <h2 className="font-heading text-2xl font-bold text-foreground">Admin Dashboard</h2>
-          <p className="text-muted-foreground text-sm mt-1">Live overview of NayePankh Foundation operations.</p>
+          <p className="text-muted-foreground text-sm mt-1">Live overview of Helping Hands Foundation operations.</p>
         </div>
         <div className="hidden sm:flex items-center gap-2">
           <Button variant="outline" size="sm" asChild>

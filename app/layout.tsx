@@ -16,32 +16,32 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "NayePankh Foundation",
+  title: "Helping Hands Foundation",
   description:
-    "AI-powered volunteer information management system for NayePankh Foundation — connecting volunteers, managing events, and driving social impact.",
-  keywords: ["NGO", "volunteer", "NayePankh", "social impact", "events"],
-  authors: [{ name: "NayePankh Foundation" }],
+    "AI-powered volunteer information management system for Helping Hands Foundation — connecting volunteers, managing events, and driving social impact.",
+  keywords: ["NGO", "volunteer", "Helping Hands", "social impact", "events"],
+  authors: [{ name: "Helping Hands Foundation" }],
   icons: {
     icon: "/App_Logo.png",
     shortcut: "/App_Logo.png",
     apple: "/App_Logo.png",
   },
   openGraph: {
-    title: "NayePankh Foundation",
+    title: "Helping Hands Foundation",
     description:
-      "AI-powered volunteer information management system for NayePankh Foundation.",
+      "AI-powered volunteer information management system for Helping Hands Foundation.",
     images: [
       {
         url: "/App_Logo.png",
-        alt: "NayePankh Foundation logo",
+        alt: "Helping Hands Foundation logo",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "NayePankh Foundation",
+    title: "Helping Hands Foundation",
     description:
-      "AI-powered volunteer information management system for NayePankh Foundation.",
+      "AI-powered volunteer information management system for Helping Hands Foundation.",
     images: ["/App_Logo.png"],
   },
 };

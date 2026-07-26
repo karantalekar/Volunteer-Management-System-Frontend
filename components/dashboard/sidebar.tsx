@@ -22,6 +22,7 @@ import {
   Users,
   Settings,
   PlusCircle,
+  Ticket,
 } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
@@ -30,6 +31,7 @@ const volunteerNav = [
   { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
   { href: "/dashboard/profile", label: "Profile", icon: User },
   { href: "/dashboard/events", label: "My Events", icon: Calendar },
+  { href: "/dashboard/tickets", label: "Tickets", icon: Ticket },
   { href: "/dashboard/contributions", label: "Contributions", icon: Clock },
   { href: "/dashboard/certificates", label: "Certificates", icon: Award },
   { href: "/dashboard/ai-assistant", label: "AI Assistant", icon: Bot },
@@ -80,10 +82,10 @@ export function Sidebar({ mobile = false, onClose }: SidebarProps) {
     >
       {/* Logo */}
       <div className="flex items-center justify-between px-5 h-16 border-b border-sidebar-border shrink-0">
-        <Link href="/" className="flex items-center" aria-label="NayePankh Foundation home">
+        <Link href="/" className="flex items-center" aria-label="Helping Hands Foundation home">
           <Image
             src="/App_Logo.png"
-            alt="NayePankh Foundation"
+            alt="Helping Hands Foundation"
             width={44}
             height={44}
             priority

@@ -13,6 +13,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { useAppDispatch, useAppSelector } from '@/lib/store/hooks'
 import { setCredentials } from '@/lib/store/slices/authSlice'
+import { API_BASE_URL } from '@/lib/api'
 
 interface AdminProfileForm {
   name: string
@@ -83,24 +84,50 @@ export default function AdminProfilePage() {
       return
     }
 
-    setSaving(true)
-
-    dispatch(
-      setCredentials({
-        token,
-        user: {
-          ...user,
+    try {
+      setSaving(true)
+      const response = await fetch(`${API_BASE_URL}/auth/me`, {
+        method: 'PATCH',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
           name: data.name,
           phone: data.phone,
           city: data.city,
           notes: data.bio,
           avatar: avatarPreview,
-        },
-      }),
-    )
+        }),
+      })
+      const result = await response.json().catch(() => ({}))
 
-    setSaving(false)
-    toast.success('Profile updated successfully!')
+      if (!response.ok) {
+        throw new Error(result?.message || 'Failed to update profile')
+      }
+
+      dispatch(
+        setCredentials({
+          token,
+          user: result.user || {
+            ...user,
+            name: data.name,
+            phone: data.phone,
+            city: data.city,
+            notes: data.bio,
+            avatar: avatarPreview,
+          },
+        }),
+      )
+
+      toast.success('Profile updated successfully!')
+    } catch (error) {
+      toast.error(
+        error instanceof Error ? error.message : 'Failed to update profile',
+      )
+    } finally {
+      setSaving(false)
+    }
   }
 
   return (

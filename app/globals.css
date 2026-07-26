@@ -54,7 +54,7 @@
 
 :root {
   color-scheme: light;
-  /* NayePankh Foundation Brand Colors */
+  /* Helping Hands Foundation Brand Colors */
   --brand-blue: oklch(0.43 0.2 264);
   --brand-green: oklch(0.5 0.16 150);
   --brand-orange: oklch(0.64 0.19 48);
@@ -162,7 +162,7 @@
   }
 }
 
-/* Custom utility classes for NayePankh */
+/* Custom utility classes for Helping Hands */
 @layer utilities {
   .bg-brand-blue {
     background-color: var(--brand-blue);

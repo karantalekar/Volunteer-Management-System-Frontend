@@ -58,7 +58,7 @@ export default function RegisterPage() {
   const onSubmit = async (data: RegisterForm) => {
     const result = await dispatch(registerUser({ ...data, role: "volunteer" }));
     if (registerUser.fulfilled.match(result)) {
-      toast.success("Account created! Welcome to NayePankh.");
+      toast.success("Account created! Welcome to Helping Hands.");
     }
   };
 
@@ -70,10 +70,10 @@ export default function RegisterPage() {
           <div className="absolute top-10 right-10 size-64 rounded-full bg-white/5" />
           <div className="absolute bottom-10 left-10 size-48 rounded-full bg-white/5" />
         </div>
-        <Link href="/" className="relative inline-flex w-fit items-center" aria-label="NayePankh Foundation home">
+        <Link href="/" className="relative inline-flex w-fit items-center" aria-label="Helping Hands Foundation home">
           <Image
             src="/App_Logo.png"
-            alt="NayePankh Foundation"
+            alt="Helping Hands Foundation"
             width={56}
             height={56}
             priority
@@ -100,17 +100,17 @@ export default function RegisterPage() {
         </div>
 
         <p className="relative text-xs text-background/40">
-          &copy; {new Date().getFullYear()} NayePankh Foundation
+          &copy; {new Date().getFullYear()} Helping Hands Foundation
         </p>
       </div>
 
       {/* Right panel */}
       <div className="flex-1 flex items-center justify-center p-6 lg:p-12 bg-background overflow-y-auto">
         <div className="w-full max-w-md py-8">
-          <Link href="/" className="mb-8 inline-flex lg:hidden" aria-label="NayePankh Foundation home">
+          <Link href="/" className="mb-8 inline-flex lg:hidden" aria-label="Helping Hands Foundation home">
             <Image
               src="/App_Logo.png"
-              alt="NayePankh Foundation"
+              alt="Helping Hands Foundation"
               width={48}
               height={48}
               priority

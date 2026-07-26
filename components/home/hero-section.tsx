@@ -45,7 +45,7 @@ export function HeroSection() {
             </h1>
 
             <p className="text-lg text-muted-foreground leading-relaxed max-w-lg">
-              Join NayePankh Foundation to teach, plant, mentor, organize health camps, and support communities through real events with visible impact.
+              Join Helping Hands Foundation to teach, plant, mentor, organize health camps, and support communities through real events with visible impact.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 max-w-xl">
