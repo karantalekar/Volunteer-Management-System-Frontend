@@ -273,7 +273,7 @@ export default function AIAssistantPage() {
     {
       id: "1",
       role: "assistant",
-      content: "Hello! Wel Come To NayePakh Foundation .",
+      content: "Hello! Wel Come To Helping Hands .",
       timestamp: new Date(),
     },
   ]);
