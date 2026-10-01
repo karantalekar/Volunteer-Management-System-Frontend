@@ -18,6 +18,8 @@ function AuthHydrator({ children }: { children: React.ReactNode }) {
       store.dispatch(hydrateAuth(storedAuth))
       store.dispatch(fetchCurrentUser()).unwrap().catch(() => {
         store.dispatch(logout())
+      }).finally(() => {
+        store.dispatch(finishAuthHydration())
       })
       return
     }
